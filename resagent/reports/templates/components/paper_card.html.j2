@@ -1,0 +1,30 @@
+<article class="paper-card">
+  <h3>
+    {% if entry.paper.pdf_url %}<a href="{{ entry.paper.pdf_url }}" target="_blank" rel="noopener">{{ entry.paper.title }}</a>
+    {% else %}{{ entry.paper.title }}{% endif %}
+    {% if entry.score is defined and entry.score is not none %}
+      <span class="score" title="{{ entry.reasons or '' }}">{{ "%.1f"|format(entry.score) }}</span>
+    {% endif %}
+  </h3>
+  <div class="meta">
+    {{ entry.paper.authors | join(', ') }}
+    {% if entry.paper.published %} · {{ entry.paper.published[:10] }}{% endif %}
+    {% if entry.paper.primary_category %} · {{ entry.paper.primary_category }}{% endif %}
+    · <a href="https://arxiv.org/abs/{{ entry.paper.arxiv_id }}" target="_blank" rel="noopener">arXiv:{{ entry.paper.arxiv_id }}</a>
+  </div>
+  {% if entry.summary %}
+    <p>{{ entry.summary }}</p>
+  {% else %}
+    <p>{{ entry.paper.abstract }}</p>
+  {% endif %}
+  {% if entry.key_findings %}
+    <ul>
+      {% for k in entry.key_findings %}<li>{{ k }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% if entry.paper.categories %}
+    <div class="badges">
+      {% for c in entry.paper.categories %}<span>{{ c }}</span>{% endfor %}
+    </div>
+  {% endif %}
+</article>

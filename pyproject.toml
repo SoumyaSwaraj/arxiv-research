@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resagent"
+version = "0.1.0"
+description = "arXiv-driven literature discovery, deep research, branded reports, and chat over papers"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Acme Labs" }]
+dependencies = [
+    "httpx>=0.27",
+    "feedparser>=6.0",
+    "pydantic>=2.6",
+    "jinja2>=3.1",
+    "markdown-it-py>=3.0",
+    "typer>=0.12",
+    "rich>=13.7",
+    "pymupdf>=1.24",
+]
+
+[project.optional-dependencies]
+gemini = ["google-genai>=0.3"]
+grok = ["xai-sdk>=0.1"]
+openai = ["openai>=1.30"]
+pdf = ["playwright>=1.43"]
+weasy = ["weasyprint>=61"]
+s3 = ["boto3>=1.34"]
+plot = ["plotly>=5.20"]
+pdfplumber = ["pdfplumber>=0.11"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+    "ruff>=0.4",
+]
+all = [
+    "google-genai>=0.3",
+    "xai-sdk>=0.1",
+    "openai>=1.30",
+    "playwright>=1.43",
+    "boto3>=1.34",
+    "plotly>=5.20",
+    "pdfplumber>=0.11",
+]
+
+[project.scripts]
+resagent = "resagent.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["resagent*"]
+
+[tool.setuptools.package-data]
+resagent = [
+    "reports/templates/*.html.j2",
+    "reports/templates/components/*.html.j2",
+    "reports/assets/*",
+    "providers/models.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

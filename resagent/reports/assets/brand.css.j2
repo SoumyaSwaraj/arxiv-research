@@ -1,0 +1,104 @@
+:root {
+  --color-primary: {{ brand.primary }};
+  --color-secondary: {{ brand.secondary }};
+  --color-accent: {{ brand.accent }};
+  --color-background: {{ brand.background }};
+  --color-text: {{ brand.text }};
+  --color-muted: {{ brand.muted }};
+
+  --font-heading: {{ brand.font_heading }};
+  --font-body: {{ brand.font_body }};
+  --font-mono: {{ brand.font_mono }};
+
+  /* Chart palette as CSS variables (also exposed to JS via window.__BRAND__). */
+{% for c in palette %}
+  --chart-{{ loop.index0 }}: {{ c }};
+{% endfor %}
+}
+
+html, body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-secondary);
+  line-height: 1.2;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+}
+h1 { font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem); }
+h2 { font-size: clamp(1.35rem, 1.5vw + 1rem, 1.9rem); }
+h3 { font-size: clamp(1.1rem, 1vw + 0.8rem, 1.4rem); }
+
+a { color: var(--color-primary); }
+code, pre { font-family: var(--font-mono); }
+
+header.brand-header {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+}
+header.brand-header .name { font-weight: 700; color: var(--color-secondary); }
+header.brand-header .accent { color: var(--color-primary); }
+
+.cover {
+  padding: 3rem 1.5rem 2rem;
+}
+.cover .eyebrow { color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
+.cover h1 { margin-top: 0.25rem; }
+
+.toc { color: var(--color-muted); }
+.toc a { color: var(--color-secondary); text-decoration: none; }
+.toc a:hover { color: var(--color-primary); }
+
+.paper-card {
+  border: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin: 0.75rem 0;
+  background: color-mix(in oklab, var(--color-background) 98%, var(--color-primary) 2%);
+}
+.paper-card h3 { margin: 0 0 0.4rem; }
+.paper-card .meta { color: var(--color-muted); font-size: 0.9rem; }
+.paper-card .score {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  background: var(--color-primary); color: white; font-size: 0.8rem;
+  margin-left: 0.5rem;
+}
+.paper-card .badges span {
+  display: inline-block; margin-right: 0.4rem;
+  padding: 2px 8px; border-radius: 6px;
+  background: color-mix(in oklab, var(--color-accent) 18%, transparent);
+  color: var(--color-secondary); font-size: 0.75rem;
+}
+
+.section { padding: 1rem 1.5rem; }
+.chart-block {
+  margin: 1rem 0; padding: 1rem; border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+  background: var(--color-background);
+}
+.chart-canvas-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.chart-canvas-wrap canvas { width: 100% !important; height: 100% !important; }
+
+table.compare {
+  width: 100%; border-collapse: collapse; margin: 0.5rem 0;
+}
+table.compare th, table.compare td {
+  border-bottom: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+  padding: 0.6rem 0.75rem; vertical-align: top; text-align: left;
+}
+table.compare th { background: color-mix(in oklab, var(--color-primary) 8%, transparent); }
+
+footer.brand-footer {
+  color: var(--color-muted);
+  padding: 1.5rem; border-top: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+  font-size: 0.85rem;
+}

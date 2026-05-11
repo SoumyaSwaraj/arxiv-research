@@ -1,0 +1,9 @@
+<ol class="citations">
+  {% for s in sources %}
+    <li>
+      {% if s.title %}<strong>{{ s.title }}</strong> — {% endif %}
+      <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.url }}</a>
+      {% if s.snippet %}<div class="muted">{{ s.snippet }}</div>{% endif %}
+    </li>
+  {% endfor %}
+</ol>

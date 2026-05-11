@@ -1,0 +1,21 @@
+# Model aliases and provider routing. Users can edit this file (or override via factory)
+# without code changes when providers ship new model versions.
+
+[aliases]
+"flash"     = "gemini-2.5-flash"
+"pro"       = "gemini-2.5-pro"
+"grok"      = "grok-4"
+"grok-fast" = "grok-4-fast"
+"gpt"       = "gpt-4.1-mini"
+"sonnet"    = "claude-sonnet-4-6"
+"opus"      = "claude-opus-4-7"
+"haiku"     = "claude-haiku-4-5"
+
+[providers]
+# Prefix → provider name
+"gemini-"   = "gemini"
+"grok-"     = "grok"
+"gpt-"      = "openai"
+"o1"        = "openai"
+"o3"        = "openai"
+"claude-"   = "openai_compat"  # routed via Anthropic-compatible client
