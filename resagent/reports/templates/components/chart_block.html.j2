@@ -1,0 +1,19 @@
+{# Renders a Chart.js block from a ChartSpec dict.
+   Build a minimal Chart.js config inline so the template stays self-contained. #}
+{% set _ds = [] %}
+{% for d in spec.datasets %}
+  {% set _ = _ds.append({'label': d.label, 'data': d.data}) %}
+{% endfor %}
+{% set _cfg = {
+  'type': spec.type,
+  'data': {'labels': spec.labels, 'datasets': _ds},
+  'options': {
+    'responsive': true,
+    'maintainAspectRatio': false,
+    'plugins': {'title': {'display': true, 'text': spec.title}, 'legend': {'position': 'bottom'}},
+  }
+} %}
+<section class="chart-block" data-chart-config='{{ _cfg | tojson | safe }}'>
+  <h3>{{ spec.title }}</h3>
+  <div class="chart-canvas-wrap"><canvas></canvas></div>
+</section>

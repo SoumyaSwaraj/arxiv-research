@@ -1,0 +1,95 @@
+{% extends "base.html.j2" %}
+{% block subtitle %}{{ payload.kind | replace('_', ' ') | title }}{% endblock %}
+
+{% block content %}
+<section class="cover">
+  <div class="eyebrow">{{ brand.name }}</div>
+  <h1>
+    {% if payload.kind == 'deep_research' %}{{ payload.topic }}
+    {% elif payload.kind == 'find_relevant' %}Literature scan
+    {% elif payload.kind == 'compare_papers' %}Paper comparison
+    {% else %}Report
+    {% endif %}
+  </h1>
+  {% if payload.context %}<p class="muted">{{ payload.context[:280] }}{% if payload.context|length > 280 %}…{% endif %}</p>{% endif %}
+</section>
+
+<div class="with-toc">
+  <aside class="toc">
+    <h3>Contents</h3>
+    <ol>
+      {% if payload.outline %}
+        {% for q in payload.outline %}<li><a href="#sec-{{ loop.index }}">{{ q }}</a></li>{% endfor %}
+      {% endif %}
+      {% if payload.papers %}<li><a href="#papers">Papers</a></li>{% endif %}
+      {% if payload.sources %}<li><a href="#sources">Sources</a></li>{% endif %}
+      {% if payload.rows %}<li><a href="#compare">Comparison</a></li>{% endif %}
+    </ol>
+  </aside>
+
+  <div>
+    {% if payload.sections %}
+      {% for s in payload.sections %}
+        <section class="section" id="sec-{{ loop.index }}">
+          <h2>{{ s.title }}</h2>
+          {{ s.body_md | md | safe }}
+        </section>
+      {% endfor %}
+    {% endif %}
+
+    {% if payload.chart_specs %}
+      <section class="section">
+        <h2>Charts</h2>
+        {% for spec in payload.chart_specs %}
+          {% include "chart_block.html.j2" with context %}
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% if payload.papers %}
+      <section class="section" id="papers">
+        <h2>Papers</h2>
+        {% for raw in payload.papers %}
+          {% set entry = raw if raw.paper is defined else {'paper': raw} %}
+          {% include "paper_card.html.j2" %}
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% if payload.rows %}
+      <section class="section" id="compare">
+        <h2>Comparison</h2>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                {% for p in payload.papers %}<th>{{ p.title }}</th>{% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for dim in payload.dimensions %}
+                <tr>
+                  <th>{{ dim }}</th>
+                  {% for p in payload.papers %}
+                    <td>{{ payload.rows[dim][p.arxiv_id] }}</td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    {% endif %}
+
+    {% if payload.sources %}
+      <section class="section" id="sources">
+        <h2>Sources</h2>
+        {% with sources = payload.sources %}
+          {% include "citation.html.j2" %}
+        {% endwith %}
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

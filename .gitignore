@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# resagent local data
+.resagent/
+*.db
+out/

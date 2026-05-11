@@ -1,0 +1,27 @@
+/* Mobile-first layout with progressively wider grid. */
+.container { max-width: 100%; margin: 0 auto; padding: 0 1rem; }
+
+@media (min-width: 640px) {
+  .container { padding: 0 1.25rem; }
+}
+@media (min-width: 768px) {
+  .container { max-width: 720px; }
+  .table-wrap { overflow-x: visible; }
+}
+@media (min-width: 1024px) {
+  .container { max-width: 980px; }
+  .with-toc { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
+  .with-toc .toc { position: sticky; top: 1rem; align-self: start; }
+}
+@media (min-width: 1280px) {
+  .container { max-width: 1140px; }
+}
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Print rules: keep colors, break inside paper cards minimal. */
+@media print {
+  header.brand-header, footer.brand-footer { position: fixed; }
+  .paper-card, .chart-block { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
